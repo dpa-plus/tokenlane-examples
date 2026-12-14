@@ -18,4 +18,4 @@ Use a message expected to contain contact information. The detector receives the
 
 Choose model IDs in **Sample input**. Both API steps can incur costs. For a 401 check that the credential contains the Bearer prefix. For a routing error check the model, workspace permissions and provider rules. Disable execution storage and inspect your instance's logging before using customer data. A manual run can still expose inputs in the editor.
 
-These workflows use built-in nodes so they need no community package. The HTTP steps expose the OCR model, entity categories and response format directly. A dedicated node would be useful for reusable binary uploads and credential testing across workflows.
+These workflows use built-in nodes so they need no community package. The HTTP steps expose the OCR model, entity categories and response format directly. For reusable credentials, binary uploads and a native chat model, see [Tokenlane for n8n](https://github.com/dpa-plus/n8n-nodes-tokenlane).
