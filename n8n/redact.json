@@ -27,7 +27,7 @@
             {
               "id": "2909f06b-20e9-530f-8337-42156f56d27e",
               "name": "text",
-              "value": "Please reset my account password. Contact lena@example.invalid.",
+              "value": "Please reset my account password. Contact test-001@example.invalid.",
               "type": "string"
             },
             {
@@ -135,13 +135,29 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        -80
+        -60,
+        -160
       ],
       "parameters": {
-        "width": 720,
-        "height": 240,
-        "content": "## Route support requests after masking contact details\nFor messages expected to contain contact details. The detector sees the original. Detection can miss data. No match stops the run.\n\n1. Create a [Tokenlane business key](https://tokenlane.de/) with a budget. In n8n, use Header Auth with name `Authorization` and value `Bearer YOUR_KEY`. Select it in both HTTP nodes.\n2. Run the synthetic sample. Edit **Sample input** to change models. Both steps can incur costs.\n3. Review the result before connecting other systems. Disable saved execution data before using real documents."
+        "width": 700,
+        "height": 320,
+        "content": "## Route support requests after masking contact details\nFor messages expected to contain contact details. The detector sees the original. Detection can miss data. No match stops the run.\n\n1. Create a [Tokenlane business key](https://tokenlane.de/) with a budget. In n8n, use Header Auth with name `Authorization` and value `Bearer YOUR_KEY`. Select it in both HTTP nodes.\n2. Run the synthetic sample. Edit **Sample input** to change models. Both steps can incur costs.\n3. Review the result before connecting other systems. Disable saved execution data before using real support tickets."
+      }
+    },
+    {
+      "id": "3ca000c0-e19f-471c-a8bc-7f86fac5123c",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Review the result",
+      "position": [
+        690,
+        -160
+      ],
+      "parameters": {
+        "height": 320,
+        "width": 670,
+        "color": 5,
+        "content": "## Check the result before routing\nThe sample should return `queue: access` and `needs_review: true`. The workflow never changes a ticket on its own.\n\n**Check masking** stops the run if the detector finds nothing, the text is unchanged, or common contact patterns remain. Check these tickets locally. A passing result can still contain personal information.\n\n**Validate for review** accepts only access, billing or other. If you change the queues, update the prompt and the validation list together."
       }
     }
   ],
