@@ -135,13 +135,29 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        -80
+        -60,
+        -160
       ],
       "parameters": {
-        "width": 720,
-        "height": 240,
-        "content": "## Extract invoice fields from a PDF with Tokenlane OCR\nThe detector reads the PDF. The chat model receives the extracted text. No payment is triggered.\n\n1. Create a [Tokenlane business key](https://tokenlane.de/) with a budget. In n8n, use Header Auth with name `Authorization` and value `Bearer YOUR_KEY`. Select it in both HTTP nodes.\n2. Run the synthetic sample. Edit **Sample input** to change models. Both steps can incur costs.\n3. Review the result before connecting other systems. Disable saved execution data before using real documents."
+        "width": 700,
+        "height": 320,
+        "content": "## Extract invoice fields from a PDF with Tokenlane OCR\nThe OCR service reads the PDF. The chat model receives the extracted text. No payment is triggered.\n\n1. Create a [Tokenlane business key](https://tokenlane.de/) with a budget. In n8n, use Header Auth with name `Authorization` and value `Bearer YOUR_KEY`. Select it in both HTTP nodes.\n2. Run the synthetic sample. Edit **Sample input** to change models. Both steps can incur costs.\n3. Review the result before connecting other systems. Disable saved execution data before using real documents."
+      }
+    },
+    {
+      "id": "8b141ae8-a44e-42ed-b1f2-602034714413",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Check the invoice",
+      "position": [
+        690,
+        -160
+      ],
+      "parameters": {
+        "height": 320,
+        "width": 670,
+        "color": 5,
+        "content": "## Compare the result with the original PDF\nThe embedded sample should return invoice ID `INV-2026-147`, currency `EUR`, total `147.50` and `needs_review: true`.\n\nTo use another document, replace the **pdf** field in **Sample input** with a PDF data URL starting with `data:application/pdf;base64,`.\n\nAn empty page or a missing field stops the workflow. A valid JSON response can still contain the wrong amount. Verify the total and currency before recording an invoice."
       }
     }
   ],
